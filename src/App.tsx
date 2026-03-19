@@ -1,21 +1,31 @@
-import { Button } from "@/components/ui/button"
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls, Center, Environment } from '@react-three/drei'
+import { Model } from '@/components/ui/Isla1'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
+import { Suspense } from 'react'
 
-export function App() {
+function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="relative w-screen h-screen">
+      <Header />
+      <Footer />
+
+      <Canvas camera={{ position: [0, 3, 12], fov: 45, near: 0.1, far: 1000 }} className="w-full h-full">
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[10, 10, 5]} intensity={1} />
+      <Suspense fallback={null}>
+        <Center>
+          <Environment
+            files="citrus_orchard_road_puresky_2k.exr"
+            background // Esto hace que se vea de fondo, no solo que ilumine
+          />
+          <Model />
+        </Center>
+      </Suspense>
+      <OrbitControls makeDefault autoRotate autoRotateSpeed={1.5} />
+    </Canvas>
     </div>
   )
 }
-
 export default App
