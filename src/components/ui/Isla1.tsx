@@ -126,7 +126,7 @@ export function Model(props: ThreeElements['group']) {
   const { scene, animations } = useGLTF('/Isla1.glb')
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene])
   const { nodes, materials } = useGraph(clone)as unknown as GLTFResult
-  const { actions } = useAnimations(animations, group)
+  useAnimations(animations, group)
   return (
     <group ref={group} {...props} dispose={null}>
       <group name="Scene">
