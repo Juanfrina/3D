@@ -3,6 +3,7 @@ import { OrbitControls, Center, Environment } from '@react-three/drei'
 import { Model } from '@/components/ui/Isla1'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { Button } from '@/components/ui/button'
 import { Suspense } from 'react'
 
 function App() {
@@ -11,16 +12,23 @@ function App() {
       <Header />
       <Footer />
 
-      <Canvas camera={{ position: [0, 3, 12], fov: 45, near: 0.1, far: 1000 }} className="w-full h-full">
+      {/* Botón decorativo */}
+      <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+        <Button variant="outline" size="lg" className="pointer-events-auto bg-white/10 text-white backdrop-blur-md border-white/20 hover:bg-white/20 hover:text-white">
+          Explorar isla
+        </Button>
+      </div>
+
+      <Canvas camera={{ position: [0, 5, 20], fov: 40, near: 0.1, far: 1000 }} className="w-full h-full">
       <ambientLight intensity={0.5} />
       <directionalLight position={[10, 10, 5]} intensity={1} />
       <Suspense fallback={null}>
         <Center>
           <Environment
             files="citrus_orchard_road_puresky_2k.exr"
-            background // Esto hace que se vea de fondo, no solo que ilumine
+            background
           />
-          <Model />
+          <Model scale={0.6} />
         </Center>
       </Suspense>
       <OrbitControls makeDefault autoRotate autoRotateSpeed={1.5} />
